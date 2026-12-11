@@ -2,10 +2,27 @@ import { Button, VerticalBox } from "std-widgets.slint";
 
 export component AppWindow inherits Window {
 
-    property <int> meat;
+    in-out property <int> meat: 0;
+    in-out property <int> mps: 0; //Meat per second
+    property <int> mpc: 1; //Meat per click
     
     Rectangle {
         background: #232023;
+
+        Rectangle {
+            width: 256px;
+            x: parent.x;
+            y: parent.y;
+            height: 128px;
+            
+            Button {
+                text: "Upgrade";
+                width: 256px;
+                height: 128px;
+                visible: false;
+            }
+
+        }
 
         Rectangle {
             width: 128px;
@@ -26,14 +43,14 @@ export component AppWindow inherits Window {
                 }
 
                 Text {
-                    text: "Meat: " + meat;
+                    text: "Meat: \{root.meat}";
                     y: (parent.y + parent.height);
                     font-size: 24px;
                     color: white;
                 }
 
                 clicked => {
-                    meat += 1;
+                    meat += mpc;
                 }
             }
 
