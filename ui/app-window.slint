@@ -1,0 +1,41 @@
+import { Button, VerticalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+
+    property <int> meat;
+    
+    Rectangle {
+        background: #232023;
+
+        Rectangle {
+            width: 128px;
+            height: 128px;
+
+            touch := TouchArea {
+            
+                Image {
+                    source: @image-url("images/meat.png");
+                    width: touch.pressed ? parent.width : (parent.width - 15px);
+                    height: touch.pressed ? parent.height : (parent.height - 15px);
+                    image-fit: fill;
+                }
+
+                Text {
+                    text: "Meat: " + meat;
+                    y: (parent.y + parent.height);
+                    font-size: 24px;
+                    color: white;
+                }
+
+                clicked => {
+                    meat += 1;
+                }
+            }
+
+
+
+        }
+
+    }
+}
+
