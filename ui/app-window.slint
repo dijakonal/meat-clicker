@@ -18,6 +18,11 @@ export component AppWindow inherits Window {
                     width: touch.pressed ? parent.width : (parent.width - 15px);
                     height: touch.pressed ? parent.height : (parent.height - 15px);
                     image-fit: fill;
+
+                    animate width, height {
+                        duration: 50ms;
+                        easing: ease-in-out;
+                    }
                 }
 
                 Text {
@@ -31,8 +36,6 @@ export component AppWindow inherits Window {
                     meat += 1;
                 }
             }
-
-
 
         }
 
